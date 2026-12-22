@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Habitar Universidad — Comunidad de Aprender con Sentido</title>
-  <meta name="description" content="HABITAR UNIVERSIDAD acompaña a estudiantes que ingresan, cursan o están por egresar. Empezá gratis con tu Mapa Habitar y sumate a la comunidad y a los talleres." />
+  <title>Habitar Universidad — Aprender a habitar tu vida universitaria</title>
+  <meta name="description" content="Acompañamiento integral para estudiantes universitarios: aprendé a organizarte, concentrarte, preparar exámenes y transitar tu vida universitaria." />
   <meta name="theme-color" content="#FBF6F0" />
 
   <link rel="icon" type="image/png" href="assets/img/logo1.png" />
@@ -19,12 +19,9 @@
 <body>
 
 <!-- ================================================================
-  WHATSAPP: los 5 enlaces usan el enlace corto de invitación
-  (así el número de teléfono queda resguardado, no aparece en el HTML)
-  https://wa.link/2300v4
-  Está aplicado en los 5 enlaces: barra superior, portada, invitación,
-  pie de página y botón flotante. Si algún día querés usar un enlace
-  de invitación a grupo (https://chat.whatsapp.com/...), reemplazalo.
+  WhatsApp se configura en config.js: communityUrl lleva al grupo gratuito
+  y contactUrl abre la consulta directa. No publicar enlaces de inscripción
+  hasta que el formulario correspondiente esté configurado.
 ================================================================= -->
 
   <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -34,7 +31,7 @@
     <a class="marca" href="#portada" aria-label="Habitar Universidad, ir al inicio">
       <img class="marca-logo" src="assets/img/logo1.png" alt="HABITAR Universidad" />
     </a>
-    <a class="boton boton-chico" href="PEGAR-ENLACE-MAPA-SYSTEME"><span class="boton-emoji" aria-hidden="true">💛</span> Mi Mapa gratis</a>
+    <a class="boton boton-chico" href="#experiencia"><span class="boton-emoji" aria-hidden="true">💛</span> Semana gratuita</a>
   </header>
 
   <main id="contenido">
@@ -55,22 +52,58 @@
             width="1000" height="436" />
         </h1>
 
-        <p class="portada-pregunta">¿Vas a la universidad y sentís que nadie te enseñó a habitarla?</p>
+        <p class="portada-pregunta">Aprender a aprender. Aprender a habitar tu vida universitaria.</p>
 
         <p class="portada-texto">
-          Entrar a una carrera no es solamente aprender materias.
-          También es aprender a organizarte, concentrarte, encontrar tu manera de aprender, vincularte, sostenerte y avanzar.
+          Entrar a una carrera no es solamente aprender materias. También es encontrar recursos para concentrarte,
+          comprender lo que leés, organizarte, preparar exámenes, atravesar la frustración y confiar en tu proceso.
         </p>
 
-        <p class="portada-eslogan">🌱 Una comunidad para transitar la universidad sin perderte en el camino.</p>
+        <p class="portada-eslogan">Con lo que aprendiste llegaste hasta aquí. Con lo que puedas aprender a partir de hoy, podrás construir nuevas maneras de habitar tu vida.</p>
 
-        <a class="boton boton-grande" href="PEGAR-ENLACE-MAPA-SYSTEME"><span class="boton-emoji" aria-hidden="true">💛</span> QUIERO MI MAPA HABITAR</a>
-        <p class="portada-aviso">Mapa y comunidad gratuitos · Aprender con Sentido</p>
-        <p class="portada-secundario">¿Preferís ir directo? <a href="https://chat.whatsapp.com/DcqqRNGsulU7YxtWow1UiJ">Sumate a la comunidad de WhatsApp</a></p>
+        <a class="boton boton-grande" href="#experiencia" data-experience-cta><span class="boton-emoji" aria-hidden="true">💛</span> Quiero recibir mi semana gratuita</a>
+        <p class="portada-aviso">Una experiencia gratuita de <span data-experience-duration>7</span> días · Inicio previsto: <time data-experience-date datetime="2026-12-28">28 de diciembre de 2026</time></p>
+        <p class="portada-secundario">La participación en la comunidad es opcional. <a href="https://chat.whatsapp.com/DcqqRNGsulU7YxtWow1UiJ" data-community-link target="_blank" rel="noopener noreferrer">Conocé la comunidad gratuita de WhatsApp</a></p>
 
         <img class="foto foto--panoramica portada-foto" src="assets/img/fotohero.jpg"
           alt="Momento de la comunidad de Habitar Universidad" />
        
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCIA GRATUITA · MI PRIMERA SEMANA ============ -->
+    <section class="bloque bloque-experiencia" id="experiencia" aria-labelledby="titulo-experiencia">
+      <div class="contenedor experiencia-grid">
+        <div class="experiencia-intro">
+          <p class="etiqueta">Una primera experiencia para empezar</p>
+          <h2 id="titulo-experiencia" class="titulo">MI PRIMERA SEMANA</h2>
+          <p class="intro"><span data-experience-duration>7</span> días para explorar cómo aprendés y qué recursos pueden acompañarte en la universidad.</p>
+          <p class="experiencia-fecha">Inicio previsto: <time data-experience-date datetime="2026-12-28">28 de diciembre de 2026</time></p>
+          <p class="estado-lanzamiento" data-experience-status>Próximo lanzamiento · inscripción próximamente</p>
+          <p class="experiencia-aviso">El formulario de inscripción se habilitará cuando esté configurado. No necesitás sumarte a ningún grupo para hacer la experiencia.</p>
+          <a class="experiencia-comunidad" href="https://chat.whatsapp.com/DcqqRNGsulU7YxtWow1UiJ" data-community-link target="_blank" rel="noopener noreferrer">Mientras tanto, podés conocer la comunidad gratuita de WhatsApp</a>
+        </div>
+        <div class="tarjeta experiencia-incluye">
+          <h3>¿Qué incluye?</h3>
+          <ul>
+            <li>Un cuaderno digital imprimible.</li>
+            <li>Ejercicios para explorar tu manera de aprender.</li>
+            <li>Un registro personal y emocional.</li>
+            <li>Un audio de bienvenida.</li>
+            <li>Una invitación opcional a la comunidad gratuita.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COMUNIDAD GRATUITA ============ -->
+    <section class="bloque bloque-comunidad" id="comunidad" aria-labelledby="titulo-comunidad">
+      <div class="contenedor comunidad-contenido">
+        <p class="etiqueta">Un espacio para encontrarnos</p>
+        <h2 id="titulo-comunidad" class="titulo">COMUNIDAD HABITAR UNIVERSIDAD</h2>
+        <p class="intro">Un espacio gratuito de WhatsApp con herramientas de aprendizaje, reflexiones, recursos, actividades y novedades para acompañar tu recorrido.</p>
+        <p>Participar es voluntario: podés acercarte a tu ritmo y elegir cómo formar parte.</p>
+        <a class="boton boton-grande" href="https://chat.whatsapp.com/DcqqRNGsulU7YxtWow1UiJ" data-community-link target="_blank" rel="noopener noreferrer">Conocer la comunidad gratuita</a>
       </div>
     </section>
 
@@ -82,12 +115,14 @@
         <p class="intro">La universidad puede sentirse así:</p>
 
         <ul class="frases">
-          <li class="frase">“Me atraso con todo.”</li>
-          <li class="frase">“No sé cómo estudiar.”</li>
-          <li class="frase">“Me cuesta concentrarme.”</li>
+          <li class="frase">“Me atraso con todo y postergo lo que tengo que hacer.”</li>
+          <li class="frase">“No sé cómo estudiar ni comprender lo que leo.”</li>
+          <li class="frase">“Me cuesta concentrarme y preparar los exámenes.”</li>
+          <li class="frase">“Me frustro y dudo de mi confianza.”</li>
+          <li class="frase">“No sé cómo organizarme entre cursadas y trabajos.”</li>
+          <li class="frase">“Quiero avanzar, pero no sé por dónde empezar.”</li>
+          <li class="frase">“Me cuesta gestionar lo que siento en este proceso.”</li>
           <li class="frase">“Siento que los demás se adaptan mejor.”</li>
-          <li class="frase">“No sé cómo organizarme.”</li>
-          <li class="frase">“Quiero avanzar, pero a veces no sé por dónde empezar.”</li>
         </ul>
 
         <img class="foto foto--chica reveal" src="assets/img/foto1.jpg"
@@ -113,8 +148,8 @@
 
        
 
-        <a class="boton boton-gigante" href="PEGAR-ENLACE-MAPA-SYSTEME">EMPEZAR CON MI MAPA HABITAR</a>
-        <p class="invitacion-aviso">Es gratis. Podés conocer el espacio y decidir después cómo participar.</p>
+        <a class="boton boton-gigante" href="#experiencia">QUIERO RECIBIR MI SEMANA GRATUITA</a>
+        <p class="invitacion-aviso">La experiencia es gratuita. Podés conocer la comunidad y decidir después si querés participar.</p>
       </div>
     </section>
 
@@ -133,6 +168,7 @@
               pensada para estudiantes que están por comenzar, están transitando una carrera
               o necesitan volver a encontrar su manera de avanzar.
             </p>
+            <p>La propuesta es de <strong>Natalia Sahade, psicóloga, coach educacional e instructora de mindfulness</strong>, y acompaña recursos personales, académicos, emocionales y vinculares.</p>
 
             <img class="foto reveal" src="assets/img/foto2.jpg"
               alt="Participantes de Habitar Universidad compartiendo" loading="lazy" />
@@ -154,43 +190,38 @@
       </div>
     </section>
 
-    <!-- ============ BLOQUE 4 · LOS 6 EJES HABITAR ============ -->
+    <!-- ============ BLOQUE 4 · METODOLOGÍA CAVOS ============ -->
     <section class="bloque bloque-ejes" id="ejes" aria-labelledby="titulo-4">
       <div class="contenedor">
         <p class="etiqueta">El corazón del método</p>
-        <h2 id="titulo-4" class="titulo">LOS 6 EJES HABITAR</h2>
-        <p class="ejes-encabezado"><span class="chip" aria-hidden="true">🧭</span> APRENDER A HABITAR</p>
+        <h2 id="titulo-4" class="titulo">METODOLOGÍA CAVOS</h2>
+        <p class="ejes-encabezado"><span class="chip" aria-hidden="true">🧭</span> CINCO DIMENSIONES PARA ACOMPAÑARTE</p>
 
         <ul class="ejes-grid">
-          <li class="eje eje--organizar reveal">
-            <span class="eje-emoji" aria-hidden="true">📅</span>
-            <h3>ORGANIZAR</h3>
-            <p>Ordenar tu tiempo, tus tareas y tus prioridades.</p>
+          <li class="eje eje--confianza reveal">
+            <span class="eje-emoji" aria-hidden="true">🌿</span>
+            <h3>CONFIANZA</h3>
+            <p>Reconocer tus recursos y construir confianza en tu proceso.</p>
           </li>
           <li class="eje eje--aprender reveal">
             <span class="eje-emoji" aria-hidden="true">🧠</span>
             <h3>APRENDER</h3>
-            <p>Encontrar maneras de comprender, estudiar y recordar.</p>
-          </li>
-          <li class="eje eje--concentrar reveal">
-            <span class="eje-emoji" aria-hidden="true">🎯</span>
-            <h3>CONCENTRAR</h3>
-            <p>Aprender a empezar, enfocarte y volver cuando te distraés.</p>
+            <p>Explorar formas de comprender, estudiar y recordar.</p>
           </li>
           <li class="eje eje--vincular reveal">
             <span class="eje-emoji" aria-hidden="true">🫂</span>
-            <h3>VINCULAR</h3>
-            <p>Encontrar tu lugar, participar y pedir ayuda.</p>
+            <h3>VÍNCULOS</h3>
+            <p>Encontrar tu lugar, participar y pedir ayuda cuando la necesitás.</p>
           </li>
-          <li class="eje eje--sostener reveal">
-            <span class="eje-emoji" aria-hidden="true">❤️</span>
-            <h3>SOSTENER</h3>
-            <p>Atravesar frustraciones, cansancio, miedo y comparación.</p>
+          <li class="eje eje--organizar reveal">
+            <span class="eje-emoji" aria-hidden="true">📅</span>
+            <h3>ORGANIZACIÓN</h3>
+            <p>Ordenar tu tiempo, tus tareas y tus prioridades.</p>
           </li>
-          <li class="eje eje--avanzar reveal">
-            <span class="eje-emoji" aria-hidden="true">🎓</span>
-            <h3>AVANZAR</h3>
-            <p>Reconocer tus pasos y seguir construyendo tu recorrido.</p>
+          <li class="eje eje--sentir reveal">
+            <span class="eje-emoji" aria-hidden="true">💚</span>
+            <h3>SENTIR</h3>
+            <p>Dar lugar a lo que sentís y encontrar recursos para transitarlo.</p>
           </li>
         </ul>
 
@@ -198,8 +229,8 @@
           alt="Grupo de estudiantes de Habitar Universidad" loading="lazy" />
 
         <p class="ejes-frase reveal">
-          Organizarme para poder aprender, concentrarme,<br /> vincularme y sostenerme.
-          <em class="mano">Para avanzar.</em>
+          Confianza · Aprendizaje · Vínculos · Organización · Sentir
+          <em class="mano">CAVOS</em>
         </p>
       </div>
     </section>
@@ -254,18 +285,18 @@
         <ol class="pasos">
           <li class="paso reveal">
             <span class="paso-num" aria-hidden="true">1</span>
-            <h3>Completá el Mapa Habitar</h3>
-            <p>Un formulario breve para ver dónde estás hoy y qué te está costando en tu recorrido.</p>
+            <h3>Recibí tu primera semana</h3>
+            <p>Una experiencia gratuita con ejercicios de aprendizaje y un registro personal y emocional.</p>
           </li>
           <li class="paso reveal">
             <span class="paso-num" aria-hidden="true">2</span>
-            <h3>Recibí tu Mapa en PDF</h3>
-            <p>Te lo enviamos con tus dificultades identificadas y un punto de partida claro. Es gratis.</p>
+            <h3>Explorá tus recursos</h3>
+            <p>Usá el cuaderno digital imprimible para empezar a observar cómo aprendés.</p>
           </li>
           <li class="paso reveal">
             <span class="paso-num" aria-hidden="true">3</span>
-            <h3>Sumate a la comunidad</h3>
-            <p>Un lugar para preguntar, compartir y no transitar la universidad solo/a.</p>
+            <h3>Conocé la comunidad</h3>
+            <p>Si querés, podés sumarte al espacio gratuito de WhatsApp.</p>
           </li>
           <li class="paso reveal">
             <span class="paso-num" aria-hidden="true">4</span>
@@ -275,7 +306,7 @@
         </ol>
 
         <div class="centrado">
-          <a class="boton boton-grande" href="PEGAR-ENLACE-MAPA-SYSTEME"><span class="boton-emoji" aria-hidden="true">💛</span> QUIERO MI MAPA HABITAR</a>
+          <a class="boton boton-grande" href="#experiencia"><span class="boton-emoji" aria-hidden="true">💛</span> QUIERO RECIBIR MI SEMANA GRATUITA</a>
         </div>
       </div>
     </section>
@@ -308,7 +339,7 @@
 
         <div class="centrado">
           <a class="boton boton-gigante" href="https://forms.gle/vEG58vw8SejnxFeh7" target="_blank" rel="noopener noreferrer">QUIERO INSCRIBIRME</a>
-          <p class="taller-uno-a-uno">¿Preferís trabajar de a uno? También hacemos sesiones 1 a 1. <a href="https://wa.link/2300v4">Consultá por WhatsApp</a>.</p>
+          <p class="taller-uno-a-uno">¿Preferís trabajar de a uno? También hacemos sesiones 1 a 1. <a href="https://wa.link/2300v4" data-contact-link>Consultá por WhatsApp</a>.</p>
         </div>
       </div>
     </section>
@@ -352,8 +383,8 @@
 
         <div class="faq">
           <details>
-            <summary>¿El Mapa y la comunidad son gratis?</summary>
-            <p>Sí. Completar el Mapa Habitar, recibir tu Mapa en PDF y sumarte a la comunidad no tiene costo.</p>
+            <summary>¿La primera semana y la comunidad son gratuitas?</summary>
+            <p>Sí. Mi primera semana es gratuita. La comunidad de WhatsApp también es gratuita y participar es voluntario.</p>
           </details>
           <details>
             <summary>¿Los talleres tienen costo?</summary>
@@ -374,7 +405,7 @@
         </div>
 
         <div class="centrado">
-          <a class="boton boton-grande" href="PEGAR-ENLACE-MAPA-SYSTEME"><span class="boton-emoji" aria-hidden="true">💛</span> QUIERO MI MAPA HABITAR</a>
+          <a class="boton boton-grande" href="#experiencia"><span class="boton-emoji" aria-hidden="true">💛</span> QUIERO RECIBIR MI SEMANA GRATUITA</a>
         </div>
       </div>
     </section>
@@ -383,19 +414,21 @@
     <footer class="cierre" id="cierre" aria-labelledby="titulo-footer">
       <div class="contenedor">
         <img id="titulo-footer" class="cierre-logo" src="assets/img/logo1.png" alt="HABITAR Universidad" />
-        <p class="cierre-aviso">Mapa y comunidad gratuitos · Aprender con Sentido</p>
+        <p class="cierre-aviso">Una experiencia y una comunidad gratuitas · Aprender con Sentido</p>
 
         <nav class="cierre-nav" aria-label="Secciones de la página">
           <a href="#te-esta-pasando">¿Te está pasando?</a>
+          <a href="#experiencia">Mi primera semana</a>
+          <a href="#comunidad">Comunidad</a>
           <a href="#que-es">Qué es HABITAR</a>
-          <a href="#ejes">Los 6 ejes</a>
+          <a href="#ejes">Metodología CAVOS</a>
           <a href="#vas-a-encontrar">Qué vas a encontrar</a>
           <a href="#como-funciona">Cómo funciona</a>
           <a href="#talleres">Talleres</a>
           <a href="#preguntas">Preguntas frecuentes</a>
         </nav>
 
-        <a class="boton boton-grande" href="https://wa.link/2300v4"><span class="boton-emoji" aria-hidden="true">
+        <a class="boton boton-grande" href="https://wa.link/2300v4" data-contact-link><span class="boton-emoji" aria-hidden="true">
           <svg class="icono-whatsapp" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
           </svg>
@@ -410,7 +443,7 @@
   </main>
 
   <!-- Botón flotante de WhatsApp -->
-  <a class="flotante" href="https://wa.link/2300v4" aria-label="Abrir la comunidad de WhatsApp de Habitar Universidad">
+  <a class="flotante" href="https://wa.link/2300v4" data-contact-link aria-label="Consultar por WhatsApp a Habitar Universidad">
     <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <rect x="2.5" y="4" width="19" height="14" rx="6.5"/>
       <path d="M7.5 18 L5 21.5"/>
@@ -420,6 +453,7 @@
     </svg>
   </a>
 
+  <script src="config.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

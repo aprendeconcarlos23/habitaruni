@@ -12,6 +12,10 @@
   --teal:            #2B9895;   /* color primario / marca */
   --teal-oscuro:     #1F6F6C;
   --teal-claro:      #E0F1EF;
+  --petroleo:        #1E5753;
+  --salvia:          #E4ECE3;
+  --arena:           #F0E7D9;
+  --azul-suave:      #E5EDF3;
   --violeta:         #5D418D;   /* color secundario */
   --violeta-suave:   #8A6FBC;
   --violeta-oscuro:  #4E3678;
@@ -407,7 +411,7 @@ a{color:inherit}
   font-size:1.25em;color:var(--violeta);
 }
 
-/* ---------- 9. BLOQUE 4 · LOS 6 EJES HABITAR (corazón del método) ---------- */
+/* ---------- 9. BLOQUE 4 · METODOLOGÍA CAVOS ---------- */
 .bloque-ejes{
   background:linear-gradient(168deg,var(--violeta-oscuro) 0%,var(--violeta) 52%,var(--violeta-suave) 100%);
   color:var(--crema);
@@ -483,6 +487,8 @@ a{color:inherit}
 .eje--organizar,.eje--vincular{background:var(--teal-claro)}
 .eje--aprender,.eje--sostener{background:var(--violeta-claro)}
 .eje--concentrar,.eje--avanzar{background:var(--dorado-claro)}
+.eje--confianza,.eje--sentir{background:var(--salvia)}
+.eje--confianza .eje-emoji,.eje--sentir .eje-emoji{background:var(--blanco)}
 
 .ejes-frase{
   margin:2.8rem 0 0;
@@ -884,6 +890,51 @@ a{color:inherit}
   max-width:52ch;margin:1.6rem auto 0;
 }
 .cierre-legal a{color:var(--crema)}
+
+/* ---------- 18. Primera semana gratuita y comunidad ---------- */
+.bloque-experiencia{background:linear-gradient(150deg,var(--crema),var(--arena))}
+.experiencia-grid{
+  display:grid;gap:1.5rem;align-items:center;
+}
+.experiencia-intro{max-width:62ch}
+.experiencia-fecha{
+  margin:1.25rem 0 0;font-weight:700;color:var(--petroleo);
+}
+.estado-lanzamiento{
+  display:inline-flex;align-items:center;
+  margin:.8rem 0 0;padding:.4rem .8rem;
+  border-radius:999px;background:var(--salvia);
+  color:var(--petroleo);font-size:.88rem;font-weight:700;
+}
+.experiencia-aviso{color:var(--texto);font-size:.92rem;max-width:55ch}
+.experiencia-intro .boton{margin-top:.55rem}
+.experiencia-comunidad{
+  display:block;width:fit-content;max-width:100%;
+  margin:1rem 0 0;color:var(--petroleo);
+  font-weight:600;text-underline-offset:3px;
+}
+.experiencia-incluye{background:rgba(255,255,255,.88)}
+.experiencia-incluye h3{
+  margin:0;font-family:var(--titulos);font-size:1.35rem;color:var(--petroleo);
+}
+.experiencia-incluye ul{
+  list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.8rem;
+}
+.experiencia-incluye li{
+  position:relative;padding-left:1.65rem;color:var(--texto);
+}
+.experiencia-incluye li::before{
+  content:"\2713";position:absolute;left:0;top:0;
+  color:var(--teal-oscuro);font-weight:700;
+}
+.bloque-comunidad{background:var(--azul-suave)}
+.comunidad-contenido{max-width:780px;text-align:center}
+.comunidad-contenido > p:not(.etiqueta):not(.intro){color:var(--texto)}
+.comunidad-contenido .boton{margin-top:1rem}
+
+@media (min-width:760px){
+  .experiencia-grid{grid-template-columns:1.1fr .9fr;gap:3rem}
+}
 
 @media (min-width:660px){
   .pasos{grid-template-columns:repeat(2,1fr)}

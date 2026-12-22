@@ -1,15 +1,15 @@
 # HABITAR UNIVERSIDAD — Landing page
 
-Sitio de **una sola página** (una pantalla larga con 7 bloques) para la comunidad *Habitar Universidad*.
-Está hecho a mano con **HTML, CSS y JavaScript propios**: no hay frameworks, ni npm, ni paso de compilación.
+Sitio de **una sola página** para *Habitar Universidad*, hecho con **HTML, CSS y JavaScript propios**:
+no hay frameworks, ni npm, ni paso de compilación.
 Se puede publicar tal cual en cualquier hosting estático (Netlify, Vercel, GitHub Pages, Hostinger,
 cPanel…): se sube la carpeta completa y funciona.
 
-- **Sin dependencias locales**: solo tres archivos de código (`index.html`, `styles.css`, `script.js`).
+- **Sin dependencias locales**: `index.html`, `styles.css`, `script.js` y `config.js`.
 - **Los únicos recursos externos** son las tipografías de Google Fonts (League Spartan, Cormorant,
   Montserrat), cargadas con `preconnect` para que no frenen el primer pintado.
-- **Todo el contenido está en `index.html`**, dividido con comentarios por bloque para poder editarlo
-  sin perderse. Los estilos usan variables CSS, así que la identidad visual se cambia en un solo lugar.
+- **El contenido está en `index.html`** y los enlaces, fechas, precios y estados se centralizan en
+  `config.js`. Los estilos usan variables CSS para mantener la identidad visual.
 - **Pensado para durar**: funciona igual si el JavaScript no se ejecuta, y respeta la preferencia de
   “reducir movimiento” del sistema operativo.
 
@@ -21,7 +21,8 @@ cPanel…): se sube la carpeta completa y funciona.
 HabitarUniversidadLP/
 ├─ index.html          ← todo el contenido y los enlaces (15,0 KB)
 ├─ styles.css          ← todos los estilos, con variables en :root (24,7 KB)
-├─ script.js           ← animaciones de aparición al hacer scroll (1,5 KB)
+├─ script.js           ← configuración de enlaces/fecha y animaciones
+├─ config.js           ← enlaces, fechas, precios y estados de lanzamiento
 ├─ README.md           ← este archivo
 └─ assets/
    └─ img/
@@ -59,20 +60,24 @@ No hay nada que compilar ni instalar. Si no tenés Python, cualquier servidor es
 
 | Quiero cambiar… | Voy a… |
 | --- | --- |
-| Textos, títulos, precios, fechas | `index.html`, dentro del bloque correspondiente (`<!-- ==== BLOQUE n · … ==== -->`) |
-| Los enlaces de WhatsApp | `index.html`, las 5 líneas con `https://wa.link/…` (ver punto 4) |
+| Enlace del formulario de Mi primera semana | `config.js` → `experience.registrationUrl` |
+| Fecha y estado de Mi primera semana | `config.js` → `experience.startsOn` y `experience.status` |
+| Enlaces de la comunidad y contacto por WhatsApp | `config.js` → `communityUrl` y `contactUrl` |
+| Precios y enlaces de Mi trimestre | `config.js` → `trimester` |
+| Fechas, horarios, precios y estado de los talleres | `config.js` → `workshops` |
+| Textos y contenidos de las secciones | `index.html`, dentro del bloque correspondiente |
 | Colores, tipografías, sombras, radios | `styles.css`, sección **1. Variables de diseño** (`:root`) |
 | El tamaño del logo de la portada | `styles.css` → `.portada-logo` → `clamp(260px, 58vw, 460px)` (mínimo, fluido, máximo) |
-| Los 6 ejes | `index.html`, bloque 4 |
+| La metodología CAVOS | `index.html`, bloque 4 |
 | Que algo aparezca con animación al bajar | Agregarle la clase `reveal` al elemento (`script.js` se encarga) |
 | Que un botón o un ícono reaccione al pasar el cursor | `styles.css`, buscá el `:hover` del elemento (ver punto 7) |
 | El emoji o el ícono de un botón | `index.html`: va dentro de `<span class="boton-emoji" aria-hidden="true">` (así hereda la animación al pasar el cursor) |
 | Las cuatro frases “Podés…” de la invitación | `index.html`, bloque 6 (lista `.invitacion-lista`); los estilos están en `styles.css`, sección 11 |
 | El aviso del pie, el año del copyright y los enlaces del pie | `index.html`, bloque 7 (cierre y pie) |
 
-**Bloques de la página (en orden de aparición):** barra superior · 1 Portada · 2 “Quizás te está
-pasando” · **6 La invitación** · 3 “¿Qué es Habitar Universidad?” · 4 Los 6 ejes · 5 “¿Qué vas a
-encontrar?” · 7 Cierre y pie.
+**Bloques de la página (en orden de aparición):** barra superior · portada · Mi primera semana ·
+comunidad · “Quizás te está pasando” · invitación · “¿Qué es Habitar Universidad?” · metodología
+CAVOS · “Qué vas a encontrar” · cómo funciona · talleres · preguntas frecuentes · pie.
 
 > **Ojo con la numeración:** cada bloque se identifica por el número de su comentario
 > `<!-- ==== BLOQUE n · … ==== -->`, y **ese número no cambia aunque el bloque se mueva de lugar**. Hoy
@@ -81,30 +86,21 @@ encontrar?” · 7 Cierre y pie.
 > `<section>` completos (con `id` y `aria-labelledby` incluidos) y pegalos en el lugar nuevo: el CSS y
 > los enlaces internos (que usan `#id`) no necesitan ningún cambio.
 
-## 4. Los enlaces de WhatsApp
+## 4. Enlaces, fechas, precios y estados
 
-Los **5 botones** de la página (barra superior, portada, invitación, pie y botón flotante) apuntan
-al **enlace corto**:
+Editá `config.js` para actualizar las opciones sin cambiar el diseño:
 
-```
-https://wa.link/2300v4
-```
+- `experience.registrationUrl`: dejalo vacío para mantener la experiencia en modo **próximo lanzamiento**; cuando esté listo el formulario, pegá aquí su URL HTTPS.
+- `experience.startsOn`: fecha de inicio en formato `AAAA-MM-DD`.
+- `experience.durationDays`: duración en días.
+- `communityUrl`: invitación al grupo gratuito; `contactUrl`: consulta directa por WhatsApp.
+- `trimester` y `workshops`: configuración preparada para las fases siguientes. Su nueva presentación todavía no está activada en esta fase; checkout, enlaces y sede presencial quedan sin completar hasta confirmarlos.
+- Los estados admitidos son `gratuito`, `proximo-lanzamiento`, `preventa`, `disponible`, `inscripciones-abiertas` y `finalizado`.
 
-**Por qué un enlace corto y no el número:** así el número de teléfono **no queda escrito en el HTML**.
-Cualquiera que mire el código fuente ve `wa.link/2300v4` y nada más. El número sigue siendo el mismo
-de siempre y está guardado del lado de WhatsApp.
-
-**El mensaje ya viene precargado.** Al abrir el enlace, WhatsApp arranca la conversación con el texto
-*“Hola, quiero más información sobre Habitar Universidad.”*, así que quien escribe no tiene que pensar
-qué decir y vos sabés de dónde viene el contacto.
-
-**Cómo cambiarlo:** reemplazar la dirección en las 5 líneas (las encontrás buscando `wa.link` en
-`index.html`). Si algún día preferís una **invitación a grupo** en vez de un chat individual, usá el
-enlace de la forma `https://chat.whatsapp.com/…` en esas mismas 5 líneas.
-
-> **Importante:** el número real **no se documenta ni acá ni en el HTML a propósito**: la única copia
-> vive en el panel de `wa.link` y en la ficha del propio número de WhatsApp. Si necesitás recuperarlo,
-> mirá la configuración del enlace corto en tu cuenta.
+Los enlaces existentes de la comunidad, contacto y formulario de talleres se conservaron. Configurar
+precios o fechas para fases futuras no publica ni activa una compra. El sitio no tiene un formulario
+propio ni un servicio de captación: la inscripción de Mi primera semana queda en modo próximo
+lanzamiento hasta recibir la URL real; no se simula un envío.
 
 ## 5. Optimización de las imágenes (lo que se afinó)
 
@@ -189,8 +185,8 @@ cursor entra en el elemento y también cuando el foco llega con el teclado (`:fo
 | Enlace “Conocé el espacio” de la portada | El texto pasa a violeta y la flecha baja y crece |
 | Tarjetas de “¿Te está pasando?” | Se elevan, el borde se tiñe de teal y el punto de color late |
 | Píldoras de “Un espacio para compartir” | Se corren a la derecha y su emoji gira |
-| Brújula 🧭 de “Los 6 ejes” | Gira y el halo dorado se abre |
-| Tarjetas de los 6 ejes y de “¿Qué vas a encontrar?” | La tarjeta se eleva y su ícono crece con un giro leve |
+| Brújula 🧭 de la metodología CAVOS | Gira y el halo dorado se abre |
+| Tarjetas CAVOS y de “¿Qué vas a encontrar?” | La tarjeta se eleva y su ícono crece con un giro leve |
 | Enlaces del pie | Se elevan y el borde se aclara |
 
 **Cómo está hecho (por si hay que retocarlo)**
