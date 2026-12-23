@@ -34,8 +34,8 @@ window.HABITAR_CONFIG = {
     checkoutUrl: '',
     interestUrl: '',
     capacity: null,
-    image: 'assets/img/planificacion-editorial.webp',
-    imageAlt: 'Ilustración editorial de agenda abierta, libros y escritorio con luz natural',
+    image: 'assets/img/acomp-1.webp',
+    imageAlt: 'Cuaderno abierto de planificación junto a una ventana, con café y una mano que escribe',
     ctaLabel: 'Quiero recibir información'
   },
   workshops: {
@@ -48,8 +48,8 @@ window.HABITAR_CONFIG = {
       modality: 'Por Zoom',
       price: 29990,
       capacity: null,
-      image: 'assets/img/taller-virtual.webp',
-      imageAlt: 'Estudiante universitaria estudia con una computadora portátil en una biblioteca',
+      image: 'assets/img/acomp-2.webp',
+      imageAlt: 'Estudiante universitaria escribe en su cuaderno en una biblioteca rodeada de libros',
       ctaLabel: 'Consultar inscripción'
     },
     inPerson: {
@@ -60,14 +60,14 @@ window.HABITAR_CONFIG = {
       price: 34990,
       venue: '',
       capacity: null,
-      image: 'assets/img/taller-presencial.webp',
-      imageAlt: 'Dos estudiantes comparten apuntes y conversan alrededor de una mesa al aire libre',
+      image: 'assets/img/acomp-3.webp',
+      imageAlt: 'Tres estudiantes universitarios conversan y comparten apuntes en un espacio luminoso',
       ctaLabel: 'Consultar inscripción'
     }
   },
   individualSupport: {
-    image: 'assets/img/consultorio-calido-ilustracion.webp',
-    imageAlt: 'Ilustración de un consultorio cálido con sillones, ventana, libros y plantas, sin personas',
+    image: 'assets/img/acomp-4.webp',
+    imageAlt: 'Estudiante universitaria estudia con un libro y cuaderno frente a una computadora portátil',
     ctaLabel: 'Solicitar información'
   }
 };
