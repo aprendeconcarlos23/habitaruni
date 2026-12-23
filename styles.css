@@ -817,43 +817,143 @@ a{color:inherit}
 }
 .paso p{margin:0;font-size:.96rem;color:var(--texto);line-height:1.55}
 
-/* Talleres */
-.bloque-talleres{background:var(--teal-claro)}
+/* Propuestas y acompañamientos: estilos limitados a esta sección. */
+.bloque-talleres{
+  --oferta-petroleo:#315C5B;
+  --oferta-salvia:#81A49B;
+  --oferta-marfil:#F4F0E7;
+  --oferta-arena:#D7C4A8;
+  --oferta-azul:#7497A8;
+  --oferta-texto:#263F3B;
+  background:var(--oferta-marfil);
+}
+.bloque-talleres .contenedor{max-width:1280px}
+.bloque-talleres .etiqueta{color:var(--oferta-petroleo)}
+.bloque-talleres .titulo{color:var(--oferta-petroleo)}
+.bloque-talleres .intro{color:var(--oferta-texto)}
 .talleres-grid{
-  display:grid;gap:1.2rem;
-  max-width:860px;margin:2rem auto 0;
+  display:grid;grid-template-columns:1fr;gap:1.25rem;
+  max-width:1200px;margin:2rem auto 0;align-items:stretch;
 }
-.taller{
-  background:var(--blanco);
-  border:1px solid var(--sutil);
-  border-radius:var(--radio);
-  padding:1.6rem 1.5rem 1.7rem;
-  text-align:center;
-  box-shadow:var(--sombra);
+.propuesta-card{
+  min-width:0;display:flex;flex-direction:column;
+  overflow:hidden;background:var(--blanco);
+  border:1px solid rgba(49,92,91,.15);border-radius:22px;
+  box-shadow:0 6px 18px rgba(38,63,59,.08);
+  transition:transform .2s ease,box-shadow .2s ease;
 }
-.taller-emoji{font-size:2rem;display:block}
-.taller h3{
-  font-family:var(--titulos);font-size:1.4rem;font-weight:700;
-  color:var(--violeta);margin:.4rem 0 0;
+.propuesta-card:hover{
+  transform:translateY(-3px);
+  box-shadow:0 10px 22px rgba(38,63,59,.12);
 }
-.taller-detalle{margin:.2rem 0 0;color:var(--texto);font-size:.98rem}
-.taller-precio{
-  font-family:var(--titulos);font-weight:700;
-  font-size:clamp(2.2rem,8vw,2.9rem);line-height:1.1;
-  color:var(--teal-oscuro);margin:.9rem 0 0;
+.propuesta-imagen{position:relative;margin:0;background:var(--oferta-salvia)}
+.propuesta-imagen img{
+  display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;
 }
-.taller-promo{
-  background:var(--dorado-claro);
-  border-radius:14px;
-  padding:.75rem 1rem;
-  margin:1.1rem 0 0;
-  font-size:.96rem;color:var(--tinta);line-height:1.5;
+.propuesta-imagen figcaption{
+  padding:.45rem 1rem;background:#F7F5EF;
+  color:#465C55;font-size:.78rem;line-height:1.4;
 }
-.taller-uno-a-uno{
-  margin:1.4rem auto 0;max-width:52ch;
-  color:var(--texto);font-size:.98rem;line-height:1.6;
+.propuesta-contenido{
+  display:flex;flex:1;flex-direction:column;align-items:stretch;
+  padding:1.2rem;min-width:0;
 }
-.taller-uno-a-uno a{color:var(--violeta);font-weight:600;text-underline-offset:3px}
+.propuesta-encabezado{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:.65rem;flex-wrap:wrap;
+}
+.propuesta-etiqueta{
+  margin:0;color:var(--oferta-petroleo);
+  font-size:.82rem;font-weight:700;letter-spacing:.035em;
+}
+.propuesta-estado{
+  padding:.28rem .65rem;border-radius:999px;
+  background:#E8EFEB;color:var(--oferta-petroleo);
+  font-size:.76rem;font-weight:700;
+}
+.propuesta-contenido h3{
+  margin:.6rem 0 0;color:var(--oferta-petroleo);
+  font-family:var(--titulos);font-size:clamp(1.45rem,3.8vw,1.8rem);
+  line-height:1.15;
+}
+.propuesta-descripcion{
+  margin:.65rem 0 0;color:var(--oferta-texto);
+  font-size:.96rem;line-height:1.58;
+}
+.propuesta-incluye{
+  display:grid;gap:.45rem;list-style:none;
+  margin:1rem 0 0;padding:0;
+}
+.propuesta-incluye li{
+  position:relative;padding-left:1.3rem;
+  color:var(--oferta-texto);font-size:.91rem;line-height:1.45;
+}
+.propuesta-incluye li::before{
+  content:"";position:absolute;top:.48em;left:.12rem;
+  width:.48rem;height:.48rem;border-radius:50%;
+  background:var(--oferta-salvia);
+}
+.propuesta-detalles{
+  display:grid;gap:.72rem;margin:1rem 0 0;
+}
+.propuesta-detalles div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:.65rem}
+.propuesta-detalles dt{
+  display:flex;align-items:flex-start;gap:.42rem;
+  color:var(--oferta-petroleo);font-size:.83rem;font-weight:700;
+}
+.propuesta-detalles dt svg{
+  flex:0 0 17px;width:17px;height:17px;margin-top:.05rem;
+  fill:none;stroke:var(--oferta-salvia);stroke-width:1.8;
+  stroke-linecap:round;stroke-linejoin:round;
+}
+.propuesta-detalles dd{
+  margin:0;color:var(--oferta-texto);
+  font-size:.88rem;line-height:1.45;
+}
+.propuesta-incluye-cuaderno{
+  margin:.9rem 0 0;padding:.58rem .75rem;
+  border-left:3px solid var(--oferta-salvia);
+  background:#F3F6F2;color:var(--oferta-texto);
+  font-size:.86rem;line-height:1.45;
+}
+.propuesta-precio{
+  display:flex;justify-content:space-between;align-items:baseline;
+  gap:.6rem;flex-wrap:wrap;
+  margin:1rem 0 0;padding-top:.85rem;
+  border-top:1px solid var(--oferta-arena);
+}
+.propuesta-precio span{color:#425A53;font-size:.84rem}
+.propuesta-precio strong{
+  color:var(--oferta-petroleo);
+  font-family:var(--titulos);font-size:1.45rem;line-height:1.2;
+}
+.propuesta-alcance{
+  margin:1rem 0 1.2rem;padding:.8rem;
+  border-radius:12px;background:#F3F6F2;
+  color:var(--oferta-texto);font-size:.9rem;line-height:1.55;
+}
+.propuesta-alcance strong{color:var(--oferta-petroleo)}
+.propuesta-cta{
+  display:flex;align-items:center;justify-content:center;
+  width:100%;min-height:48px;margin-top:auto;padding:.75rem 1rem;
+  border:1px solid var(--oferta-petroleo);border-radius:999px;
+  background:var(--oferta-petroleo);color:var(--blanco);
+  font-family:var(--fuente);font-size:.92rem;font-weight:700;
+  line-height:1.3;text-align:center;text-decoration:none;
+  transition:transform .18s ease,background-color .18s ease;
+}
+.propuesta-cta:hover{background:#264B4A;transform:translateY(-2px)}
+.propuesta-cta:focus-visible{
+  outline:3px solid var(--oferta-azul);outline-offset:3px;
+}
+@media (min-width:700px){
+  .talleres-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}
+  .propuesta-contenido{padding:1.4rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .propuesta-card,.propuesta-cta{transition:none}
+  .propuesta-card:hover,.propuesta-cta:hover{transform:none}
+}
 
 /* Preguntas frecuentes (details/summary: abre y cierra sin JavaScript) */
 .faq{
@@ -938,9 +1038,6 @@ a{color:inherit}
 
 @media (min-width:660px){
   .pasos{grid-template-columns:repeat(2,1fr)}
-}
-@media (min-width:760px){
-  .talleres-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media (min-width:1000px){
   .pasos{grid-template-columns:repeat(4,1fr)}

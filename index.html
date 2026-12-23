@@ -389,35 +389,114 @@
       </div>
     </section>
 
-    <!-- ============ BLOQUE 9 · TALLERES (nuevo) ============ -->
+    <!-- ============ BLOQUE 9 · TALLERES Y ACOMPAÑAMIENTOS ============ -->
     <section class="bloque bloque-talleres" id="talleres" aria-labelledby="titulo-9">
       <div class="contenedor">
         <p class="etiqueta">Acompañamiento</p>
-        <h2 id="titulo-9" class="titulo">TALLERES HABITAR</h2>
-        <p class="intro">Una experiencia para aprender a organizarte, estudiar, concentrarte y sostenerte en tu recorrido.</p>
+        <h2 id="titulo-9" class="titulo">Elegí cómo querés continuar tu recorrido.</h2>
+        <p class="intro">Distintas formas de acompañarte, según lo que hoy necesitás.</p>
 
-        <!-- Para agregar fechas: sumá una línea <p class="taller-detalle"> dentro de cada tarjeta. -->
         <div class="talleres-grid">
-          <article class="taller reveal">
-            <span class="taller-emoji" aria-hidden="true">🏠</span>
-            <h3>Taller presencial</h3>
-            <p class="taller-detalle">Barrio Pueyrredón</p>
-            <p class="taller-precio">$20.000</p>
-            <p class="taller-promo"><strong>Promo 2x1:</strong> vení con un compañero/a, 2 personas por $30.000.</p>
+          <article class="propuesta-card" data-offer-card="trimester">
+            <figure class="propuesta-imagen">
+              <img src="assets/img/planificacion-editorial.webp" data-offer-image="trimester" alt="Ilustración editorial de agenda abierta, libros y escritorio con luz natural" width="1200" height="900" loading="lazy" decoding="async" />
+              <figcaption>Imagen ilustrativa; no es la portada del cuaderno.</figcaption>
+            </figure>
+            <div class="propuesta-contenido">
+              <div class="propuesta-encabezado">
+                <p class="propuesta-etiqueta">A tu ritmo.</p>
+                <span class="propuesta-estado" data-offer-status="trimester">Próximamente</span>
+              </div>
+              <h3>Mi trimestre</h3>
+              <p class="propuesta-descripcion"><span data-offer-value="trimester.durationWeeks">12</span> semanas para aprender a estudiar, organizarte y gestionar tus emociones.</p>
+              <ul class="propuesta-incluye">
+                <li>Cuaderno digital de <span data-offer-value="trimester.pages">64</span> páginas.</li>
+                <li><span data-offer-value="trimester.learningTechniques">12</span> técnicas de aprendizaje.</li>
+                <li>Planificación y registro personal.</li>
+                <li><span data-offer-value="trimester.guidedAudios">12</span> audios guiados y <span data-offer-value="trimester.bonusCount">5</span> bonus.</li>
+              </ul>
+              <p class="propuesta-precio"><span>Precio de preventa</span><strong data-offer-value="trimester.presalePrice">ARS 9.990</strong></p>
+              <a class="propuesta-cta" href="https://wa.link/2300v4" data-contact-link data-offer-cta="trimester">Quiero recibir información</a>
+            </div>
           </article>
 
-          <article class="taller reveal">
-            <span class="taller-emoji" aria-hidden="true">💻</span>
-            <h3>Taller virtual</h3>
-            <p class="taller-detalle">1 encuentro semanal</p>
-            <p class="taller-precio">$15.000</p>
-            <p class="taller-promo"><strong>Promo 2x1:</strong> vení con un compañero/a, 2 personas por $20.000.</p>
+          <article class="propuesta-card" data-offer-card="onlineWorkshop">
+            <figure class="propuesta-imagen">
+              <img src="assets/img/taller-virtual.webp" data-offer-image="onlineWorkshop" alt="Estudiante universitaria estudia con una computadora portátil en una biblioteca" width="1200" height="900" loading="lazy" decoding="async" />
+            </figure>
+            <div class="propuesta-contenido">
+              <div class="propuesta-encabezado">
+                <p class="propuesta-etiqueta">Desde cualquier lugar.</p>
+                <span class="propuesta-estado" data-workshop-status>Próximamente</span>
+              </div>
+              <h3>Taller virtual</h3>
+              <p class="propuesta-descripcion">Tres encuentros grupales para reconocer cómo aprendés, incorporar herramientas y desarrollar un plan personal.</p>
+              <dl class="propuesta-detalles">
+                <div>
+                  <dt><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Fechas</dt>
+                  <dd data-offer-value="workshops.online.dates">13, 20 y 27 de enero de 2027</dd>
+                </div>
+                <div>
+                  <dt><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Horario</dt>
+                  <dd><span data-offer-value="workshops.online.weekday">Miércoles</span>, <span data-offer-value="workshops.online.time">19:00 a 20:30 h</span></dd>
+                </div>
+                <div>
+                  <dt><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Modalidad</dt>
+                  <dd data-offer-value="workshops.online.modality">Por Zoom</dd>
+                </div>
+              </dl>
+              <p class="propuesta-incluye-cuaderno">Incluye el cuaderno Mi trimestre.</p>
+              <p class="propuesta-precio"><span>Precio total</span><strong data-offer-value="workshops.online.price">ARS 29.990</strong></p>
+              <a class="propuesta-cta" href="https://wa.link/2300v4" data-contact-link data-offer-cta="onlineWorkshop">Consultar inscripción</a>
+            </div>
           </article>
-        </div>
 
-        <div class="centrado">
-          <a class="boton boton-gigante" href="https://forms.gle/vEG58vw8SejnxFeh7" target="_blank" rel="noopener noreferrer">QUIERO INSCRIBIRME</a>
-          <p class="taller-uno-a-uno">¿Preferís trabajar de a uno? También hacemos sesiones 1 a 1. <a href="https://wa.link/2300v4" data-contact-link>Consultá por WhatsApp</a>.</p>
+          <article class="propuesta-card" data-offer-card="inPersonWorkshop">
+            <figure class="propuesta-imagen">
+              <img src="assets/img/taller-presencial.webp" data-offer-image="inPersonWorkshop" alt="Dos estudiantes comparten apuntes y conversan alrededor de una mesa al aire libre" width="1200" height="900" loading="lazy" decoding="async" />
+            </figure>
+            <div class="propuesta-contenido">
+              <div class="propuesta-encabezado">
+                <p class="propuesta-etiqueta">Córdoba Capital.</p>
+                <span class="propuesta-estado" data-workshop-status>Próximamente</span>
+              </div>
+              <h3>Taller presencial</h3>
+              <p class="propuesta-descripcion">Tres encuentros grupales para aprender nuevas estrategias y construir recursos junto a otros estudiantes.</p>
+              <dl class="propuesta-detalles">
+                <div>
+                  <dt><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Fechas</dt>
+                  <dd data-offer-value="workshops.inPerson.dates">15, 22 y 29 de enero de 2027</dd>
+                </div>
+                <div>
+                  <dt><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Horario</dt>
+                  <dd><span data-offer-value="workshops.inPerson.weekday">Viernes</span>, <span data-offer-value="workshops.inPerson.time">18:30 a 20:00 h</span></dd>
+                </div>
+                <div>
+                  <dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Ubicación</dt>
+                  <dd data-offer-value="workshops.inPerson.location">Córdoba Capital · sede por confirmar</dd>
+                </div>
+              </dl>
+              <p class="propuesta-incluye-cuaderno">Incluye el cuaderno Mi trimestre.</p>
+              <p class="propuesta-precio"><span>Precio total</span><strong data-offer-value="workshops.inPerson.price">ARS 34.990</strong></p>
+              <a class="propuesta-cta" href="https://wa.link/2300v4" data-contact-link data-offer-cta="inPersonWorkshop">Consultar inscripción</a>
+            </div>
+          </article>
+
+          <article class="propuesta-card" data-offer-card="individualSupport">
+            <figure class="propuesta-imagen">
+              <img src="assets/img/consultorio-calido-ilustracion.webp" data-offer-image="individualSupport" alt="Ilustración de un consultorio cálido con sillones, ventana, libros y plantas, sin personas" width="1200" height="900" loading="lazy" decoding="async" />
+              <figcaption>Ilustración del espacio; no representa a Natalia Sahade.</figcaption>
+            </figure>
+            <div class="propuesta-contenido">
+              <div class="propuesta-encabezado">
+                <p class="propuesta-etiqueta">Una propuesta personalizada.</p>
+              </div>
+              <h3>Acompañamiento individual</h3>
+              <p class="propuesta-descripcion">Un espacio profesional para conversar sobre tus necesidades particulares y evaluar un acompañamiento adecuado a tu situación.</p>
+              <p class="propuesta-alcance"><strong>Atención psicológica individual.</strong> Es una propuesta profesional diferenciada de los talleres, recursos y experiencias psicoeducativas de HABITAR UNIVERSIDAD.</p>
+              <a class="propuesta-cta" href="https://wa.link/2300v4" data-contact-link data-offer-cta="individualSupport">Solicitar información</a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -465,16 +544,12 @@
             <p>Sí. Mi primera semana es gratuita. La comunidad de WhatsApp también es gratuita y participar es voluntario.</p>
           </details>
           <details>
-            <summary>¿Los talleres tienen costo?</summary>
-            <p>Sí. Los precios están en la sección de talleres y la inscripción se hace con el formulario de esta página.</p>
+            <summary>¿Qué incluyen los talleres?</summary>
+            <p>Cada modalidad propone tres encuentros grupales e incluye el cuaderno Mi trimestre. Consultá por WhatsApp las fechas, disponibilidad y modalidad.</p>
           </details>
           <details>
-            <summary>¿Cómo funciona la promo 2x1?</summary>
-            <p>Te inscribís junto a un compañero/a y entre los dos pagan el valor de la promo: $30.000 en el taller presencial y $20.000 en el virtual.</p>
-          </details>
-          <details>
-            <summary>¿Es terapia?</summary>
-            <p>No. Habitar Universidad es un espacio educativo y de acompañamiento al estudio. No reemplaza la atención psicológica ni médica.</p>
+            <summary>¿Cómo se diferencia el acompañamiento individual?</summary>
+            <p>Es un espacio profesional de atención psicológica individual. Los talleres y recursos psicoeducativos son propuestas distintas y no reemplazan la atención psicológica o médica.</p>
           </details>
           <details>
             <summary>¿Para quién es?</summary>
@@ -511,7 +586,7 @@
             <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
           </svg>
         </span> QUIERO MÁS INFORMACIÓN</a>-->
-        <p class="cierre-legal">Habitar Universidad es un espacio educativo y de acompañamiento al estudio. No reemplaza la atención psicológica ni médica.</p>
+        <p class="cierre-legal">Los talleres y recursos psicoeducativos no reemplazan la atención psicológica o médica. El acompañamiento individual es una propuesta profesional de atención psicológica.</p>
         <!-- Cuando tengas la política de privacidad (Systeme.io te permite crearla),
              agregá acá: <p class="cierre-legal"><a href="URL">Política de privacidad</a></p> -->
         <p class="cierre-copy">© 2026 Habitar Universidad · Hecho con 💚 en comunidad</p>

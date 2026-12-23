@@ -99,6 +99,142 @@
     }
   }
 
+  if (config) {
+    var ofertas = {
+      trimester: config.trimester,
+      onlineWorkshop: config.workshops && config.workshops.online,
+      inPersonWorkshop: config.workshops && config.workshops.inPerson,
+      individualSupport: config.individualSupport
+    };
+
+    function leerValor(path) {
+      return path.split('.').reduce(function (objeto, clave) {
+        return objeto && objeto[clave];
+      }, config);
+    }
+
+    function formatearFechas(fechas) {
+      if (!Array.isArray(fechas) || fechas.length === 0) {
+        console.error('Se requiere al menos una fecha válida en config.js:', fechas);
+        return null;
+      }
+
+      var valores = fechas.map(function (valor) {
+        return new Date(valor + 'T12:00:00Z');
+      });
+      if (valores.some(function (fecha) { return Number.isNaN(fecha.getTime()); })) {
+        console.error('Hay una fecha no válida en config.js:', fechas);
+        return null;
+      }
+
+      var primero = valores[0];
+      var mismoMes = valores.every(function (fecha) {
+        return fecha.getUTCMonth() === primero.getUTCMonth() &&
+          fecha.getUTCFullYear() === primero.getUTCFullYear();
+      });
+
+      if (mismoMes) {
+        var dias = valores.map(function (fecha) { return String(fecha.getUTCDate()); });
+        var listaDias = dias.length > 1
+          ? dias.slice(0, -1).join(', ') + ' y ' + dias[dias.length - 1]
+          : dias[0];
+        var mes = new Intl.DateTimeFormat('es-AR', {
+          month: 'long',
+          timeZone: 'UTC'
+        }).format(primero);
+        return listaDias + ' de ' + mes + ' de ' + primero.getUTCFullYear();
+      }
+
+      var formateador = new Intl.DateTimeFormat('es-AR', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+        timeZone: 'UTC'
+      });
+      return valores.map(formateador.format).join(', ');
+    }
+
+    function formatearValor(path, valor) {
+      if (path.slice(-5) === 'dates') {
+        return formatearFechas(valor);
+      }
+      if (typeof valor === 'number' && /(?:price|Price)$/.test(path)) {
+        return 'ARS ' + new Intl.NumberFormat('es-AR', {
+          maximumFractionDigits: 0
+        }).format(valor);
+      }
+      if (typeof valor === 'string' || typeof valor === 'number') {
+        return String(valor);
+      }
+      console.error('Valor de oferta no compatible en config.js:', path, valor);
+      return null;
+    }
+
+    function etiquetaEstado(estado) {
+      var etiquetas = {
+        gratuito: 'Gratis',
+        'proximo-lanzamiento': 'Próximamente',
+        preventa: 'Preventa',
+        disponible: 'Disponible',
+        'inscripciones-abiertas': 'Inscripciones abiertas',
+        finalizado: 'Finalizado'
+      };
+      if (!config.statusOptions || config.statusOptions.indexOf(estado) === -1 || !etiquetas[estado]) {
+        console.error('Estado de oferta no reconocido en config.js:', estado);
+        return null;
+      }
+      return etiquetas[estado];
+    }
+
+    Object.keys(ofertas).forEach(function (clave) {
+      var oferta = ofertas[clave];
+      var tarjeta = document.querySelector('[data-offer-card="' + clave + '"]');
+      if (!oferta || !tarjeta) { return; }
+
+      var imagen = tarjeta.querySelector('[data-offer-image]');
+      if (imagen && oferta.image) {
+        imagen.src = oferta.image;
+        if (oferta.imageAlt) { imagen.alt = oferta.imageAlt; }
+      }
+
+      var boton = tarjeta.querySelector('[data-offer-cta]');
+      if (boton && oferta.ctaLabel) {
+        boton.textContent = oferta.ctaLabel;
+      }
+
+      var mensaje = config.offerMessages && config.offerMessages[clave];
+      if (boton && mensaje && config.whatsappPhone) {
+        if (/^\d+$/.test(config.whatsappPhone)) {
+          var enlaceWhatsApp = new URL('https://wa.me/' + config.whatsappPhone);
+          enlaceWhatsApp.searchParams.set('text', mensaje);
+          boton.href = enlaceWhatsApp.toString();
+        } else {
+          console.error('El teléfono de WhatsApp debe contener solo dígitos en config.js.');
+        }
+      } else if (boton && !mensaje) {
+        console.error('Falta el mensaje de WhatsApp para la propuesta:', clave);
+      }
+
+      var estado = tarjeta.querySelector('[data-offer-status]');
+      if (estado) {
+        var textoEstado = etiquetaEstado(oferta.status);
+        if (textoEstado) { estado.textContent = textoEstado; }
+      }
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-workshop-status]'), function (estado) {
+      var textoEstado = config.workshops && etiquetaEstado(config.workshops.status);
+      if (textoEstado) { estado.textContent = textoEstado; }
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-offer-value]'), function (elemento) {
+      var path = elemento.getAttribute('data-offer-value');
+      var valor = leerValor(path);
+      var texto = formatearValor(path, valor);
+      if (texto !== null) { elemento.textContent = texto; }
+    });
+  }
+
   var carrusel = document.querySelector('[data-carousel]');
   if (carrusel) {
     var pista = carrusel.querySelector('[data-carousel-track]');
