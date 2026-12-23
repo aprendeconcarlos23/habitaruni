@@ -31,7 +31,7 @@
     <a class="marca" href="#portada" aria-label="Habitar Universidad, ir al inicio">
       <img class="marca-logo" src="assets/img/logo1.png" alt="HABITAR Universidad" />
     </a>
-    <a class="boton boton-chico" href="#experiencia"><span class="boton-emoji" aria-hidden="true">💛</span> Semana gratuita</a>
+    <a class="boton boton-chico" href="#experiencia" data-experience-cta><span class="boton-emoji" aria-hidden="true">💛</span> Semana gratuita</a>
   </header>
 
   <main id="contenido">
@@ -63,11 +63,88 @@
 
         <a class="boton boton-grande" href="#experiencia" data-experience-cta><span class="boton-emoji" aria-hidden="true">💛</span> Quiero recibir mi semana gratuita</a>
         <p class="portada-aviso">Una experiencia gratuita de <span data-experience-duration>7</span> días · Inicio previsto: <time data-experience-date datetime="2026-12-28">28 de diciembre de 2026</time></p>
+        <p class="portada-aviso">Inscripción abierta a estudiantes de cualquier carrera y localidad.</p>
         <p class="portada-secundario">La participación en la comunidad es opcional. <a href="https://chat.whatsapp.com/DcqqRNGsulU7YxtWow1UiJ" data-community-link target="_blank" rel="noopener noreferrer">Conocé la comunidad gratuita de WhatsApp</a></p>
 
         <img class="foto foto--panoramica portada-foto" src="assets/img/fotohero.jpg"
           alt="Momento de la comunidad de Habitar Universidad" />
        
+      </div>
+    </section>
+
+    <!-- ============ CARRUSEL · SITUACIONES UNIVERSITARIAS ============ -->
+    <section class="bloque bloque-identificacion" id="situaciones" aria-labelledby="titulo-situaciones">
+      <div class="contenedor">
+        <p class="etiqueta">Tu experiencia también merece un espacio</p>
+        <h2 id="titulo-situaciones" class="titulo">¿Te reconocés en alguna de estas situaciones?</h2>
+        <p class="intro">Cada estudiante tiene su propia historia de aprendizaje. Reconocer lo que te está pasando puede ser el primer paso para construir nuevas maneras de aprender.</p>
+
+        <div class="carrusel" data-carousel role="region" aria-roledescription="carrusel" aria-label="Situaciones de la vida universitaria">
+          <div class="carrusel-controles">
+            <button class="carrusel-control" type="button" data-carousel-prev aria-label="Mostrar situaciones anteriores">
+              <span aria-hidden="true">←</span>
+            </button>
+            <button class="carrusel-control carrusel-pausa" type="button" data-carousel-toggle aria-label="Pausar reproducción automática" aria-pressed="false">Pausar</button>
+            <button class="carrusel-control" type="button" data-carousel-next aria-label="Mostrar situaciones siguientes">
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+
+          <div class="carrusel-ventana" data-carousel-viewport>
+            <ol class="carrusel-pista" data-carousel-track>
+              <li class="carrusel-diapositiva" role="group" aria-roledescription="diapositiva" aria-label="1 de 4">
+                <article class="situacion-tarjeta">
+                  <img src="assets/img/imagen_1.webp" alt="Estudiante cansada, rodeada de apuntes y libros mientras estudia" width="960" height="600" loading="lazy" decoding="async" />
+                  <div class="situacion-texto">
+                    <h3>¿Estudiás mucho, pero sentís que no avanzás?</h3>
+                    <p>Dedicás horas a estudiar, pero te cuesta comprender o recordar lo aprendido.</p>
+                  </div>
+                </article>
+              </li>
+              <li class="carrusel-diapositiva" role="group" aria-roledescription="diapositiva" aria-label="2 de 4">
+                <article class="situacion-tarjeta">
+                  <img src="assets/img/imagen_2.webp" alt="Estudiante preocupada mientras prepara un examen entre libros" width="960" height="600" loading="lazy" decoding="async" />
+                  <div class="situacion-texto">
+                    <h3>¿Desaprobar te hizo dudar de tus capacidades?</h3>
+                    <p>Una experiencia académica difícil no define todo lo que sos capaz de aprender.</p>
+                  </div>
+                </article>
+              </li>
+              <li class="carrusel-diapositiva" role="group" aria-roledescription="diapositiva" aria-label="3 de 4">
+                <article class="situacion-tarjeta">
+                  <img src="assets/img/imagen_3.webp" alt="Estudiante distraída con el celular mientras intenta estudiar" width="960" height="600" loading="lazy" decoding="async" />
+                  <div class="situacion-texto">
+                    <h3>¿Te cuesta organizarte y sostener la atención?</h3>
+                    <p>Acumulás pendientes y no sabés por dónde empezar.</p>
+                  </div>
+                </article>
+              </li>
+              <li class="carrusel-diapositiva" role="group" aria-roledescription="diapositiva" aria-label="4 de 4">
+                <article class="situacion-tarjeta">
+                  <img src="assets/img/imagen_4.webp" alt="Estudiante reflexivo estudiando en soledad junto a una ventana" width="960" height="600" loading="lazy" decoding="async" />
+                  <div class="situacion-texto">
+                    <h3>¿Alguna vez pensaste en abandonar?</h3>
+                    <p>Sentís frustración, desmotivación o que estás transitando este camino en soledad.</p>
+                  </div>
+                </article>
+              </li>
+            </ol>
+          </div>
+
+          <ol class="carrusel-indicadores" data-carousel-dots aria-label="Elegir una situación">
+            <li><button type="button" data-carousel-dot="0" aria-label="Ir a la situación 1" aria-current="true"></button></li>
+            <li><button type="button" data-carousel-dot="1" aria-label="Ir a la situación 2"></button></li>
+            <li><button type="button" data-carousel-dot="2" aria-label="Ir a la situación 3"></button></li>
+            <li><button type="button" data-carousel-dot="3" aria-label="Ir a la situación 4"></button></li>
+          </ol>
+        </div>
+
+        <div class="carrusel-cierre">
+          <h3>No tenés que resolverlo todo en soledad.</h3>
+          <p>Podés aprender nuevas maneras de estudiar y transitar tu experiencia universitaria.</p>
+          <a class="boton boton-grande" href="#experiencia" data-experience-cta><span class="boton-emoji" aria-hidden="true">🌱</span> Quiero recibir mi primera semana</a>
+          <a class="carrusel-comunidad" href="https://chat.whatsapp.com/DcqqRNGsulU7YxtWow1UiJ" data-community-link target="_blank" rel="noopener noreferrer">O conocer la comunidad gratuita de WhatsApp</a>
+        </div>
       </div>
     </section>
 
@@ -80,7 +157,8 @@
           <p class="intro"><span data-experience-duration>7</span> días para explorar cómo aprendés y qué recursos pueden acompañarte en la universidad.</p>
           <p class="experiencia-fecha">Inicio previsto: <time data-experience-date datetime="2026-12-28">28 de diciembre de 2026</time></p>
           <p class="estado-lanzamiento" data-experience-status>Próximo lanzamiento · inscripción próximamente</p>
-          <p class="experiencia-aviso">El formulario de inscripción se habilitará cuando esté configurado. No necesitás sumarte a ningún grupo para hacer la experiencia.</p>
+          <p class="experiencia-aviso">La inscripción es gratuita y está abierta a estudiantes de cualquier carrera y localidad. No necesitás sumarte a ningún grupo para hacer la experiencia.</p>
+          <a class="boton boton-grande" href="#experiencia" data-experience-cta><span class="boton-emoji" aria-hidden="true">🌱</span> Quiero recibir mi semana gratuita</a>
           <a class="experiencia-comunidad" href="https://chat.whatsapp.com/DcqqRNGsulU7YxtWow1UiJ" data-community-link target="_blank" rel="noopener noreferrer">Mientras tanto, podés conocer la comunidad gratuita de WhatsApp</a>
         </div>
         <div class="tarjeta experiencia-incluye">
@@ -148,7 +226,7 @@
 
        
 
-        <a class="boton boton-gigante" href="#experiencia">QUIERO RECIBIR MI SEMANA GRATUITA</a>
+        <a class="boton boton-gigante" href="#experiencia" data-experience-cta>QUIERO RECIBIR MI SEMANA GRATUITA</a>
         <p class="invitacion-aviso">La experiencia es gratuita. Podés conocer la comunidad y decidir después si querés participar.</p>
       </div>
     </section>
@@ -306,7 +384,7 @@
         </ol>
 
         <div class="centrado">
-          <a class="boton boton-grande" href="#experiencia"><span class="boton-emoji" aria-hidden="true">💛</span> QUIERO RECIBIR MI SEMANA GRATUITA</a>
+          <a class="boton boton-grande" href="#experiencia" data-experience-cta><span class="boton-emoji" aria-hidden="true">💛</span> QUIERO RECIBIR MI SEMANA GRATUITA</a>
         </div>
       </div>
     </section>
@@ -405,7 +483,7 @@
         </div>
 
         <div class="centrado">
-          <a class="boton boton-grande" href="#experiencia"><span class="boton-emoji" aria-hidden="true">💛</span> QUIERO RECIBIR MI SEMANA GRATUITA</a>
+          <a class="boton boton-grande" href="#experiencia" data-experience-cta><span class="boton-emoji" aria-hidden="true">💛</span> QUIERO RECIBIR MI SEMANA GRATUITA</a>
         </div>
       </div>
     </section>
@@ -428,11 +506,11 @@
           <a href="#preguntas">Preguntas frecuentes</a>
         </nav>
 
-        <a class="boton boton-grande" href="https://wa.link/2300v4" data-contact-link><span class="boton-emoji" aria-hidden="true">
+        <!-- <a class="boton boton-grande" href="https://wa.link/2300v4" data-contact-link><span class="boton-emoji" aria-hidden="true">
           <svg class="icono-whatsapp" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
           </svg>
-        </span> QUIERO MÁS INFORMACIÓN</a>
+        </span> QUIERO MÁS INFORMACIÓN</a>-->
         <p class="cierre-legal">Habitar Universidad es un espacio educativo y de acompañamiento al estudio. No reemplaza la atención psicológica ni médica.</p>
         <!-- Cuando tengas la política de privacidad (Systeme.io te permite crearla),
              agregá acá: <p class="cierre-legal"><a href="URL">Política de privacidad</a></p> -->

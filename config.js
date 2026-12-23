@@ -10,9 +10,9 @@ window.HABITAR_CONFIG = {
   communityUrl: 'https://chat.whatsapp.com/DcqqRNGsulU7YxtWow1UiJ',
   contactUrl: 'https://wa.link/2300v4',
   experience: {
-    status: 'proximo-lanzamiento',
+    status: 'inscripciones-abiertas',
     startsOn: '2026-12-28',
-    registrationUrl: '',
+    registrationUrl: 'https://forms.gle/NtN2kVaT7trs67us9',
     durationDays: 7
   },
   trimester: {

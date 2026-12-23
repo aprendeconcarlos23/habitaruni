@@ -60,7 +60,7 @@ No hay nada que compilar ni instalar. Si no tenés Python, cualquier servidor es
 
 | Quiero cambiar… | Voy a… |
 | --- | --- |
-| Enlace del formulario de Mi primera semana | `config.js` → `experience.registrationUrl` |
+| Enlace del formulario de Mi primera semana | `config.js` → `experience.registrationUrl` (ya configurado con el formulario verificado) |
 | Fecha y estado de Mi primera semana | `config.js` → `experience.startsOn` y `experience.status` |
 | Enlaces de la comunidad y contacto por WhatsApp | `config.js` → `communityUrl` y `contactUrl` |
 | Precios y enlaces de Mi trimestre | `config.js` → `trimester` |
@@ -90,7 +90,7 @@ CAVOS · “Qué vas a encontrar” · cómo funciona · talleres · preguntas f
 
 Editá `config.js` para actualizar las opciones sin cambiar el diseño:
 
-- `experience.registrationUrl`: dejalo vacío para mantener la experiencia en modo **próximo lanzamiento**; cuando esté listo el formulario, pegá aquí su URL HTTPS.
+- `experience.registrationUrl`: con una URL HTTPS válida y el estado `inscripciones-abiertas`, los botones de la semana llevan al formulario; dejalo vacío para mantenerla en modo **próximo lanzamiento**. El formulario actual se comprobó sin iniciar sesión.
 - `experience.startsOn`: fecha de inicio en formato `AAAA-MM-DD`.
 - `experience.durationDays`: duración en días.
 - `communityUrl`: invitación al grupo gratuito; `contactUrl`: consulta directa por WhatsApp.

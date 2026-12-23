@@ -99,6 +99,191 @@
     }
   }
 
+  var carrusel = document.querySelector('[data-carousel]');
+  if (carrusel) {
+    var pista = carrusel.querySelector('[data-carousel-track]');
+    var ventana = carrusel.querySelector('[data-carousel-viewport]');
+    var alternarReproduccion = carrusel.querySelector('[data-carousel-toggle]');
+    var diapositivasOriginales = Array.prototype.slice.call(
+      pista.querySelectorAll(':scope > .carrusel-diapositiva')
+    );
+    var indicadores = Array.prototype.slice.call(
+      carrusel.querySelectorAll('[data-carousel-dot]')
+    );
+    var movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var indiceActual = 0;
+    var pausaManual = false;
+    var pausaPorFoco = false;
+    var pausaPorPuntero = false;
+    var visible = true;
+    var temporizador;
+    var inicioToque = null;
+
+    diapositivasOriginales.slice(0, 2).forEach(function (diapositiva) {
+      var duplicada = diapositiva.cloneNode(true);
+      duplicada.setAttribute('aria-hidden', 'true');
+      duplicada.setAttribute('inert', '');
+      duplicada.querySelector('img').alt = '';
+      pista.appendChild(duplicada);
+    });
+
+    function cantidadVisible() {
+      if (window.matchMedia('(min-width: 1000px)').matches) { return 3; }
+      if (window.matchMedia('(min-width: 700px)').matches) { return 2; }
+      return 1;
+    }
+
+    function estaPausado() {
+      return pausaManual || pausaPorFoco || pausaPorPuntero || movimientoReducido.matches;
+    }
+
+    function actualizarControles() {
+      var pausado = estaPausado();
+      alternarReproduccion.disabled = movimientoReducido.matches;
+      alternarReproduccion.setAttribute('aria-pressed', String(pausado));
+
+      if (movimientoReducido.matches) {
+        alternarReproduccion.textContent = 'Movimiento reducido';
+        alternarReproduccion.setAttribute('aria-label', 'Reproducción automática desactivada por preferencia de movimiento reducido');
+      } else {
+        alternarReproduccion.textContent = pausado ? 'Reanudar' : 'Pausar';
+        alternarReproduccion.setAttribute('aria-label', pausado
+          ? 'Reanudar reproducción automática'
+          : 'Pausar reproducción automática');
+      }
+    }
+
+    function programarAvance() {
+      window.clearTimeout(temporizador);
+      if (!visible || estaPausado()) { return; }
+      temporizador = window.setTimeout(function () {
+        mostrarDiapositiva(indiceActual + 1);
+      }, 6000);
+    }
+
+    function mostrarDiapositiva(indice) {
+      indiceActual = (indice + diapositivasOriginales.length) % diapositivasOriginales.length;
+      var activa = diapositivasOriginales[indiceActual];
+      var desplazamiento = activa.offsetLeft - diapositivasOriginales[0].offsetLeft;
+      pista.style.transform = 'translateX(-' + desplazamiento + 'px)';
+
+      diapositivasOriginales.forEach(function (diapositiva, posicion) {
+        var distancia = (posicion - indiceActual + diapositivasOriginales.length) % diapositivasOriginales.length;
+        var estaVisible = distancia < cantidadVisible();
+        diapositiva.setAttribute('aria-hidden', String(!estaVisible));
+      });
+
+      indicadores.forEach(function (indicador, posicion) {
+        if (posicion === indiceActual) {
+          indicador.setAttribute('aria-current', 'true');
+        } else {
+          indicador.removeAttribute('aria-current');
+        }
+      });
+
+      actualizarControles();
+      programarAvance();
+    }
+
+    function moverAdelante() {
+      mostrarDiapositiva(indiceActual + 1);
+    }
+
+    function moverAtras() {
+      mostrarDiapositiva(indiceActual - 1);
+    }
+
+    carrusel.querySelector('[data-carousel-prev]').addEventListener('click', moverAtras);
+    carrusel.querySelector('[data-carousel-next]').addEventListener('click', moverAdelante);
+    indicadores.forEach(function (indicador) {
+      indicador.addEventListener('click', function () {
+        mostrarDiapositiva(Number(indicador.getAttribute('data-carousel-dot')));
+      });
+    });
+
+    alternarReproduccion.addEventListener('click', function (evento) {
+      if (evento.detail > 0) {
+        pausaManual = !pausaManual;
+      } else if (pausaPorFoco) {
+        pausaPorFoco = false;
+        pausaManual = false;
+      } else {
+        pausaManual = !pausaManual;
+      }
+      actualizarControles();
+      programarAvance();
+    });
+
+    carrusel.addEventListener('focusin', function () {
+      pausaPorFoco = true;
+      window.clearTimeout(temporizador);
+      actualizarControles();
+    });
+
+    carrusel.addEventListener('pointerenter', function (evento) {
+      if (evento.pointerType === 'touch') { return; }
+      pausaPorPuntero = true;
+      window.clearTimeout(temporizador);
+      actualizarControles();
+    });
+
+    carrusel.addEventListener('pointerleave', function (evento) {
+      if (evento.pointerType === 'touch') { return; }
+      pausaPorPuntero = false;
+      actualizarControles();
+      programarAvance();
+    });
+
+    ventana.addEventListener('pointerdown', function (evento) {
+      if (evento.pointerType === 'touch') {
+        inicioToque = { x: evento.clientX, y: evento.clientY };
+      }
+    }, { passive: true });
+
+    ventana.addEventListener('pointerup', function (evento) {
+      if (!inicioToque || evento.pointerType !== 'touch') { return; }
+      var cambioX = evento.clientX - inicioToque.x;
+      var cambioY = evento.clientY - inicioToque.y;
+      inicioToque = null;
+      if (Math.abs(cambioX) < 45 || Math.abs(cambioX) < Math.abs(cambioY)) { return; }
+      if (cambioX < 0) { moverAdelante(); } else { moverAtras(); }
+    }, { passive: true });
+
+    ventana.addEventListener('pointercancel', function () { inicioToque = null; });
+
+    document.addEventListener('visibilitychange', function () {
+      visible = !document.hidden;
+      programarAvance();
+    });
+
+    window.addEventListener('resize', function () {
+      mostrarDiapositiva(indiceActual);
+    });
+
+    if ('IntersectionObserver' in window) {
+      var observadorCarrusel = new IntersectionObserver(function (entradas) {
+        visible = entradas.some(function (entrada) { return entrada.isIntersecting; });
+        programarAvance();
+      }, { threshold: 0.1 });
+      observadorCarrusel.observe(carrusel);
+    }
+
+    if (typeof movimientoReducido.addEventListener === 'function') {
+      movimientoReducido.addEventListener('change', function () {
+        actualizarControles();
+        programarAvance();
+      });
+    } else if (typeof movimientoReducido.addListener === 'function') {
+      movimientoReducido.addListener(function () {
+        actualizarControles();
+        programarAvance();
+      });
+    }
+
+    mostrarDiapositiva(0);
+    carrusel.classList.add('is-ready');
+  }
+
   // Marca en <html> para activar las transiciones (fallback accesible).
   document.documentElement.classList.add('js');
 
